@@ -1,44 +1,50 @@
-CS50 PROBLEM SET 1 - Scrabble
+#CS50 PROBLEM SET 1 - Scrabble
 
-This program simulates a simplified version of the Scrabble word game. Two players enter a word each, and the program computes the score of each word based on Scrabble letter values, then announces the winner.
+This repository contains my solution for the Scrabble problem from Harvard's CS50 Problem Set 1. The program compares two words entered by players and determines which word scores higher based on Scrabble letter point values.
 
-📌 How It Works
+##Files
 
-The program takes two strings as input — one for Player 1 and one for Player 2.
+- `scrabble.c` : Main solution file that computes the score of each word and prints the winner.
 
-Each word is scored letter-by-letter using a predefined points table.
+##Description
 
-Uppercase/lowercase doesn’t matter — letters are converted as needed.
+The program prompts two players to enter a word each. It then:
 
-Non-alphabetic characters are ignored.
+- **Converts each character to uppercase (if applicable)**
+- **Ignores non-alphabetic characters**
+- **Maps each letter to its Scrabble point value**
+- **Sums the points for each player**
+- **Compares totals and prints the result**
+- **Scrabble Letter Values**
 
-The player with the higher score wins. A tie prints "Tie!".
+The scoring is based on the standard Scrabble values:
 
-🧮 Scrabble Letter Values Used
+```bash
 A 1 | B 3 | C 3 | D 2 | E 1 | F 4 | G 2 | H 4 | I 1 | J 8 | K 5 | L 1 | M 3
 N 1 | O 1 | P 3 | Q 10 | R 1 | S 1 | T 1 | U 1 | V 4 | W 4 | X 8 | Y 4 | Z 10
+```
 
+These values are stored in an integer array indexed from 0 to 25.
 
-These values are stored in an array indexed from 0 (A) to 25 (Z).
+Output Behavior
 
-🛠️ Functions
-int word_to_points(string s)
+If Player 1 has the higher score → Player 1 wins!
 
-Loops through each character.
+If Player 2 has the higher score → Player 2 wins!
 
-Converts letters to uppercase.
+If both scores are equal → Tie!
 
-Maps them to the correct index.
-
-Adds corresponding score to total.
-
-Returns final score.
-
-📤 Output Example
+Example Run
+```bash
 Player 1: HI
 Player 2: BYE
 Player 2 wins!
+```
 
-📁 Files
+How to Run
 
-scrabble.c — source code implementing the entire logic.
+Compile and run using GCC with the CS50 library:
+```bash
+gcc -o scrabble scrabble.c -lcs50
+./scrabble
+```
